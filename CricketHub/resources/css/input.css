@@ -1,0 +1,7 @@
+
+@import "tailwindcss";
+@theme {
+    --color-cricket: #087f5b;
+    --color-cricket-dark: #065f46;
+    --color-cricket-light: #d1fae5;
+}

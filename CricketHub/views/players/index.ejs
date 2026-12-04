@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <nav class="bg-slate-900 border-b border-slate-800 px-6 py-5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-emerald-400">
+                CricketHub
+            </a>
+
+            <div class="flex gap-6 text-sm text-slate-300">
+                <a href="/" class="hover:text-emerald-400">Home</a>
+                <a href="/players" class="text-emerald-400">Players</a>
+                <a href="/admin" class="hover:text-emerald-400">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <div class="mb-8">
+            <p class="text-emerald-400 uppercase tracking-widest text-sm font-semibold">
+                CricketHub Directory
+            </p>
+            <h1 class="text-4xl font-bold mt-2">Explore Players</h1>
+            <p class="text-slate-400 mt-3">
+                Discover player profiles, roles and career statistics.
+            </p>
+        </div>
+
+        <% if (typeof searchError !== 'undefined' && searchError) { %>
+            <div class="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-300"><%= searchError %></div>
+        <% } %>
+
+        <!-- Search and filter form -->
+        <form action="/players/search" method="GET"
+              class="bg-slate-900 border border-slate-800 rounded-2xl p-5 mb-8
+                     grid grid-cols-1 md:grid-cols-3 gap-4">
+
+            <input
+                type="text"
+                name="search"
+                value="<%= search %>"
+                placeholder="Search player or country..."
+                class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-3
+                       text-white outline-none focus:border-emerald-500"
+            >
+
+            <select
+                name="role"
+                class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-3
+                       text-white outline-none focus:border-emerald-500">
+
+                <option value="">All Roles</option>
+                <option value="Batter" <%= role === 'Batter' ? 'selected' : '' %>>
+                    Batter
+                </option>
+                <option value="Bowler" <%= role === 'Bowler' ? 'selected' : '' %>>
+                    Bowler
+                </option>
+                <option value="All-Rounder" <%= role === 'All-Rounder' ? 'selected' : '' %>>
+                    All-Rounder
+                </option>
+                <option value="Wicket-Keeper" <%= role === 'Wicket-Keeper' ? 'selected' : '' %>>
+                    Wicket-Keeper
+                </option>
+            </select>
+
+            <button type="submit"
+                    class="bg-emerald-600 hover:bg-emerald-500 rounded-lg
+                           px-5 py-3 font-semibold transition">
+                Search Players
+            </button>
+        </form>
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-semibold">Player Directory</h2>
+            <p class="text-slate-400 text-sm">
+                <%= totalPlayers %> player(s) found
+            </p>
+        </div>
+
+        <% if (players.length === 0) { %>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center">
+                <h3 class="text-xl font-semibold">No players found</h3>
+                <p class="text-slate-400 mt-2">
+                    Try another player name, country or role.
+                </p>
+                <a href="/players"
+                   class="inline-block mt-5 text-emerald-400 hover:underline">
+                    Clear filters
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <% players.forEach(player => { %>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl
+                                p-6 hover:border-emerald-500 transition">
+
+                        <div class="w-14 h-14 rounded-full bg-emerald-900
+                                    flex items-center justify-center text-2xl
+                                    font-bold text-emerald-300 mb-5">
+                            <%= player.name.charAt(0).toUpperCase() %>
+                        </div>
+
+                        <h3 class="text-xl font-bold">
+                            <%= player.name %>
+                        </h3>
+
+                        <p class="text-slate-400 mt-1">
+                            <%= player.country %>
+                        </p>
+
+                        <span class="inline-block mt-4 bg-emerald-950 text-emerald-400
+                                     text-xs px-3 py-1 rounded-full">
+                            <%= player.role %>
+                        </span>
+
+                        <div class="grid grid-cols-2 gap-3 mt-6 border-t
+                                    border-slate-800 pt-5">
+
+                            <div>
+                                <p class="text-slate-500 text-xs">Matches</p>
+                                <p class="text-lg font-semibold">
+                                    <%= (player.stats?.matches ? (player.stats.matches ?? 0) : 'N/A') %>
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-slate-500 text-xs">Runs</p>
+                                <p class="text-lg font-semibold">
+                                    <%= (player.stats?.matches ? (player.stats.runs ?? 0) : 'N/A') %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <a href="/players/<%= player._id %>"
+                           class="block text-center bg-slate-800 hover:bg-emerald-700
+                                  rounded-lg py-3 mt-6 font-semibold transition">
+                            View Profile
+                        </a>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+        <!-- Pagination -->
+        <% if (totalPages > 1) { %>
+
+            <div class="flex justify-center items-center gap-3 mt-10">
+
+                <% if (currentPage > 1) { %>
+                    <a href="/players?page=<%= currentPage - 1 %>&search=<%= encodeURIComponent(search) %>&role=<%= encodeURIComponent(role) %>"
+                       class="bg-slate-800 hover:bg-emerald-700 px-4 py-2 rounded-lg">
+                        Previous
+                    </a>
+                <% } %>
+
+                <span class="text-slate-400">
+                    Page <%= currentPage %> of <%= totalPages %>
+                </span>
+
+                <% if (currentPage < totalPages) { %>
+                    <a href="/players?page=<%= currentPage + 1 %>&search=<%= encodeURIComponent(search) %>&role=<%= encodeURIComponent(role) %>"
+                       class="bg-slate-800 hover:bg-emerald-700 px-4 py-2 rounded-lg">
+                        Next
+                    </a>
+                <% } %>
+
+            </div>
+
+        <% } %>
+
+    </main>
+
+    <footer class="border-t border-slate-800 text-center py-6 text-slate-500 text-sm">
+        © <%= new Date().getFullYear() %> CricketHub. All rights reserved.
+    </footer>
+
+</body>
+</html>

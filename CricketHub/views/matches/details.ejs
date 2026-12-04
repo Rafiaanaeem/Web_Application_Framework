@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body
+    class="min-h-screen bg-slate-950 text-white"
+    data-match-id="<%= match._id %>"
+>
+
+    <nav class="border-b border-slate-800 bg-slate-900 px-6 py-5">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+
+            <a href="/" class="text-2xl font-bold text-cricket">
+                CricketHub
+            </a>
+
+            <a href="/matches" class="text-cricket hover:underline">
+                Back to Matches
+            </a>
+
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-5xl px-6 py-12">
+
+        <a href="/matches" class="text-cricket hover:underline">
+            ← All Matches
+        </a>
+
+        <!-- Match Header -->
+        <section class="mt-6 rounded-2xl border border-slate-800 bg-slate-900 p-8">
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+
+                <span class="text-sm font-semibold text-cricket">
+                    <%= match.format %>
+                </span>
+
+                <span id="match-status">
+
+                    <% if (match.status === 'Live') { %>
+                        <span class="rounded-full bg-red-950 px-3 py-1 text-xs font-bold text-red-400">
+                            ● LIVE
+                        </span>
+                    <% } else if (match.status === 'Upcoming') { %>
+                        <span class="rounded-full bg-blue-950 px-3 py-1 text-xs font-bold text-blue-400">
+                            UPCOMING
+                        </span>
+                    <% } else { %>
+                        <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-bold text-slate-400">
+                            COMPLETED
+                        </span>
+                    <% } %>
+
+                </span>
+
+            </div>
+
+            <h1 class="mt-5 text-2xl font-bold sm:text-3xl">
+                <%= match.series ? match.series.name : 'Cricket Match' %>
+            </h1>
+
+            <p class="mt-2 text-sm text-slate-400">
+                <%= match.venue || 'Venue not available' %>
+                |
+                <%= match.matchDate
+                    ? new Date(match.matchDate).toLocaleDateString('en-GB')
+                    : 'Date not available' %>
+            </p>
+
+            <!-- Teams -->
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                <div class="rounded-xl bg-slate-800 p-6 text-center">
+                    <p class="text-slate-400 text-sm">Team 1</p>
+
+                    <h2 class="mt-2 text-2xl font-bold">
+                        <%= match.team1 ? match.team1.name : 'Team 1' %>
+                    </h2>
+                </div>
+
+                <div class="rounded-xl bg-slate-800 p-6 text-center">
+                    <p class="text-slate-400 text-sm">Team 2</p>
+
+                    <h2 class="mt-2 text-2xl font-bold">
+                        <%= match.team2 ? match.team2.name : 'Team 2' %>
+                    </h2>
+                </div>
+
+            </div>
+
+            <% if (match.result) { %>
+
+                <div class="mt-6 rounded-xl border border-emerald-900 bg-emerald-950/50 p-5 text-center">
+
+                    <p class="font-bold text-emerald-400">
+                        <%= match.result %>
+                    </p>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <!-- Live Update Information -->
+        <div class="mt-6 flex items-center gap-2 text-sm text-slate-400">
+
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+
+            <p id="live-connection-status">
+                Connecting to live scoreboard...
+            </p>
+
+        </div>
+
+        <!-- Scoreboard -->
+        <section class="mt-8">
+
+            <h2 class="mb-5 text-2xl font-bold">
+                Innings Scoreboard
+            </h2>
+
+            <div id="innings-container" class="space-y-5">
+
+                <% if (match.innings && match.innings.length > 0) { %>
+
+                    <% match.innings.forEach((innings, index) => { %>
+
+                        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+
+                            <p class="text-sm font-semibold text-cricket">
+                                Innings <%= index + 1 %>
+                            </p>
+
+                            <h3 class="mt-2 text-xl font-bold">
+                                <%= innings.battingTeam
+                                    ? innings.battingTeam.name
+                                    : 'Batting Team' %>
+                            </h3>
+
+                            <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm text-slate-400">Runs</p>
+                                    <p class="mt-2 text-3xl font-bold">
+                                        <%= innings.runs %>
+                                    </p>
+                                </div>
+
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm text-slate-400">Wickets</p>
+                                    <p class="mt-2 text-3xl font-bold">
+                                        <%= innings.wickets %>
+                                    </p>
+                                </div>
+
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm text-slate-400">Overs</p>
+                                    <p class="mt-2 text-3xl font-bold">
+                                        <%= innings.overs %>
+                                    </p>
+                                </div>
+
+                                <div class="rounded-xl bg-slate-800 p-4">
+                                    <p class="text-sm text-slate-400">Extras</p>
+                                    <p class="mt-2 text-3xl font-bold">
+                                        <%= innings.extras %>
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <div class="rounded-xl border border-slate-800 bg-slate-900 p-8 text-center">
+
+                        <p class="text-slate-400">
+                            Scorecard information is not available yet.
+                        </p>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+
+        <section class="mt-8 rounded-2xl border border-emerald-800/60 bg-slate-900 p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-widest text-emerald-400">AI Cricket Analyst</p>
+                    <h2 class="mt-2 text-xl font-bold">Generate Match Summary</h2>
+                    <p class="mt-1 text-sm text-slate-400">Uses the stored scorecard to explain the result and key statistics.</p>
+                </div>
+                <% if (currentUser) { %>
+                    <button id="ai-summary-button" type="button" class="rounded-lg bg-emerald-600 px-5 py-3 font-semibold hover:bg-emerald-500">Analyze Match</button>
+                <% } else { %>
+                    <a href="/auth/login" class="rounded-lg bg-emerald-600 px-5 py-3 font-semibold hover:bg-emerald-500">Login to Analyze</a>
+                <% } %>
+            </div>
+            <% if (currentUser) { %>
+                <p id="ai-summary-status" class="mt-4 text-sm text-slate-400" aria-live="polite"></p>
+                <div id="ai-summary-result" class="mt-3 whitespace-pre-wrap leading-7 text-slate-200"></div>
+            <% } %>
+        </section>
+
+        <% if (currentUser) { %>
+        <script>
+            document.getElementById('ai-summary-button').addEventListener('click', async () => {
+                const button = document.getElementById('ai-summary-button');
+                const status = document.getElementById('ai-summary-status');
+                const resultBox = document.getElementById('ai-summary-result');
+                button.disabled = true;
+                button.textContent = 'Analyzing...';
+                status.textContent = 'Requesting AI analysis...';
+                resultBox.textContent = '';
+                try {
+                    const response = await fetch('/api/ai/match-summary/' + encodeURIComponent(document.body.dataset.matchId), { method: 'POST' });
+                    const data = await response.json();
+                    if (!response.ok || !data.success) throw new Error(data.message || 'Analysis failed.');
+                    resultBox.textContent = data.summary;
+                    status.textContent = 'Generated with ' + data.provider + '.';
+                } catch (error) {
+                    status.textContent = error.message;
+                } finally {
+                    button.disabled = false;
+                    button.textContent = 'Analyze Match';
+                }
+            });
+        </script>
+        <% } %>
+
+        <!-- Match Result -->
+        <% if (match.winner) { %>
+
+            <section class="mt-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+
+                <h2 class="text-xl font-bold">
+                    Match Result
+                </h2>
+
+                <p class="mt-3 text-lg text-emerald-400">
+                    Winner: <%= match.winner.name %>
+                </p>
+
+                <p class="mt-2 text-slate-400">
+                    <%= match.result %>
+                </p>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+        © <%= new Date().getFullYear() %> CricketHub. All rights reserved.
+    </footer>
+
+    <!-- Socket.IO client library -->
+    <script src="/socket.io/socket.io.js"></script>
+
+    <!-- CricketHub live scoreboard script -->
+    <script src="/js/liveScore.js" defer></script>
+
+</body>
+</html>

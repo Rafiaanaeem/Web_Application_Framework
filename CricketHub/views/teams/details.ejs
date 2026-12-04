@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="min-h-screen bg-slate-950 text-white">
+
+    <nav class="border-b border-slate-800 bg-slate-900 px-6 py-5">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <a href="/" class="text-2xl font-bold text-emerald-400">
+                CricketHub
+            </a>
+
+            <a href="/teams" class="text-emerald-400 hover:underline">
+                Back to Teams
+            </a>
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-6xl px-6 py-12">
+
+        <a href="/teams" class="text-emerald-400 hover:underline">
+            ← All Teams
+        </a>
+
+        <!-- Team header -->
+        <section class="mt-6 rounded-2xl border border-slate-800 bg-slate-900 p-8">
+
+            <div class="flex flex-col items-center gap-6 sm:flex-row">
+
+                <div class="flex h-24 w-24 items-center justify-center
+                            rounded-full bg-emerald-950 text-2xl
+                            font-extrabold text-emerald-400">
+                    <%= team.shortName || team.name.substring(0, 3).toUpperCase() %>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <p class="text-sm uppercase tracking-widest text-emerald-400">
+                        International Cricket Team
+                    </p>
+
+                    <h1 class="mt-2 text-4xl font-bold">
+                        <%= team.name %>
+                    </h1>
+
+                    <p class="mt-2 text-slate-400">
+                        <%= team.country %>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Team statistics -->
+            <div class="mt-8 grid grid-cols-1 gap-4 border-t border-slate-800 pt-8 sm:grid-cols-3">
+
+                <div class="rounded-xl bg-slate-800 p-5">
+                    <p class="text-sm text-slate-400">Matches Played</p>
+                    <p class="mt-2 text-3xl font-bold">
+                        <%= team.matchesPlayed || 0 %>
+                    </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-800 p-5">
+                    <p class="text-sm text-slate-400">Matches Won</p>
+                    <p class="mt-2 text-3xl font-bold text-emerald-400">
+                        <%= team.matchesWon || 0 %>
+                    </p>
+                </div>
+
+                <div class="rounded-xl bg-slate-800 p-5">
+                    <p class="text-sm text-slate-400">Players in Squad</p>
+                    <p class="mt-2 text-3xl font-bold">
+                        <%= team.players.length %>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Captain -->
+            <div class="mt-8 border-t border-slate-800 pt-8">
+
+                <h2 class="mb-4 text-xl font-bold">Team Captain</h2>
+
+                <% if (team.captain) { %>
+
+                    <a href="/players/<%= team.captain._id %>"
+                       class="inline-flex items-center gap-4 rounded-xl bg-slate-800
+                              p-4 transition hover:bg-slate-700">
+
+                        <div class="flex h-12 w-12 items-center justify-center
+                                    rounded-full bg-emerald-950 text-lg
+                                    font-bold text-emerald-400">
+                            <%= team.captain.name.charAt(0).toUpperCase() %>
+                        </div>
+
+                        <div>
+                            <p class="font-semibold"><%= team.captain.name %></p>
+                            <p class="text-sm text-slate-400">
+                                <%= team.captain.role %>
+                            </p>
+                        </div>
+
+                    </a>
+
+                <% } else { %>
+
+                    <p class="text-slate-400">Captain information not available.</p>
+
+                <% } %>
+
+            </div>
+
+        </section>
+
+        <!-- Squad -->
+        <section class="mt-10">
+
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold">Team Squad</h2>
+                <p class="mt-2 text-slate-400">
+                    Players registered under <%= team.name %>.
+                </p>
+            </div>
+
+            <% if (team.players.length === 0) { %>
+
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-8 text-center">
+                    <p class="text-slate-400">No players have been added to this squad yet.</p>
+                </div>
+
+            <% } else { %>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+                    <% team.players.forEach(player => { %>
+
+                        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5">
+
+                            <div class="flex items-center gap-4">
+
+                                <div class="flex h-12 w-12 shrink-0 items-center
+                                            justify-center rounded-full bg-emerald-950
+                                            text-lg font-bold text-emerald-400">
+                                    <%= player.name.charAt(0).toUpperCase() %>
+                                </div>
+
+                                <div class="min-w-0">
+                                    <h3 class="truncate font-bold">
+                                        <%= player.name %>
+                                    </h3>
+
+                                    <p class="text-sm text-slate-400">
+                                        <%= player.role %>
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div class="mt-5 grid grid-cols-2 gap-3 border-t
+                                        border-slate-800 pt-4">
+
+                                <div>
+                                    <p class="text-xs text-slate-500">Matches</p>
+                                    <p class="font-semibold">
+                                        <%= (player.stats?.matches ? (player.stats.matches ?? 0) : 'N/A') %>
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs text-slate-500">Runs</p>
+                                    <p class="font-semibold">
+                                        <%= (player.stats?.matches ? (player.stats.runs ?? 0) : 'N/A') %>
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <a href="/players/<%= player._id %>"
+                               class="mt-5 block rounded-lg bg-slate-800 py-2
+                                      text-center text-sm font-semibold
+                                      transition hover:bg-emerald-700">
+                                View Player Profile
+                            </a>
+
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+    <footer class="mt-12 border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+        © <%= new Date().getFullYear() %> CricketHub. All rights reserved.
+    </footer>
+
+</body>
+</html>

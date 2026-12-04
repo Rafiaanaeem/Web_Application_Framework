@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <nav class="bg-slate-900 border-b border-slate-800 px-6 py-5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-emerald-400">
+                CricketHub
+            </a>
+
+            <a href="/players" class="text-emerald-400 hover:underline">
+                Back to Players
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-12">
+
+        <a href="/players" class="text-emerald-400 hover:underline">
+            ← All Players
+        </a>
+
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl
+                        p-8 mt-6">
+
+            <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+
+                <div class="w-24 h-24 rounded-full bg-emerald-900
+                            flex items-center justify-center text-4xl
+                            font-bold text-emerald-300">
+                    <%= player.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <div class="text-center sm:text-left">
+                    <h1 class="text-4xl font-bold">
+                        <%= player.name %>
+                    </h1>
+
+                    <p class="text-slate-400 mt-2 text-lg">
+                        <%= player.country %>
+                    </p>
+
+                    <span class="inline-block mt-3 bg-emerald-950
+                                 text-emerald-400 px-4 py-2 rounded-full text-sm">
+                        <%= player.role %>
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 mt-8 pt-8">
+
+                <h2 class="text-2xl font-bold mb-6">Player Information</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                    <div>
+                        <p class="text-slate-500 text-sm">Age</p>
+                        <p class="text-lg font-semibold">
+                            <%= player.age || 'Not available' %>
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-slate-500 text-sm">Batting Style</p>
+                        <p class="text-lg font-semibold">
+                            <%= player.battingStyle || 'Not available' %>
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-slate-500 text-sm">Bowling Style</p>
+                        <p class="text-lg font-semibold">
+                            <%= player.bowlingStyle || 'Not available' %>
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-slate-500 text-sm">Playing Role</p>
+                        <p class="text-lg font-semibold">
+                            <%= player.role %>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 mt-8 pt-8">
+
+                <h2 class="text-2xl font-bold mb-6">Career Statistics</h2>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+
+                    <div class="bg-slate-800 rounded-xl p-5">
+                        <p class="text-slate-400 text-sm">Matches</p>
+                        <p class="text-3xl font-bold mt-2">
+                            <%= (player.stats?.matches ? (player.stats.matches ?? 0) : 'N/A') %>
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl p-5">
+                        <p class="text-slate-400 text-sm">Runs</p>
+                        <p class="text-3xl font-bold mt-2">
+                            <%= (player.stats?.matches ? (player.stats.runs ?? 0) : 'N/A') %>
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl p-5">
+                        <p class="text-slate-400 text-sm">Wickets</p>
+                        <p class="text-3xl font-bold mt-2">
+                            <%= (player.stats?.matches ? (player.stats.wickets ?? 0) : 'N/A') %>
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl p-5">
+                        <p class="text-slate-400 text-sm">Highest Score</p>
+                        <p class="text-3xl font-bold mt-2">
+                            <%= (player.stats?.matches ? (player.stats.highestScore ?? 0) : 'N/A') %>
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl p-5">
+                        <p class="text-slate-400 text-sm">Batting Average</p>
+                        <p class="text-3xl font-bold mt-2">
+                            <%= (player.stats?.matches ? (player.stats.battingAverage ?? 0) : 'N/A') %>
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl p-5">
+                        <p class="text-slate-400 text-sm">Strike Rate</p>
+                        <p class="text-3xl font-bold mt-2">
+                            <%= (player.stats?.matches ? (player.stats.strikeRate ?? 0) : 'N/A') %>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 text-center py-6 text-slate-500 text-sm">
+        © <%= new Date().getFullYear() %> CricketHub. All rights reserved.
+    </footer>
+
+</body>
+</html>

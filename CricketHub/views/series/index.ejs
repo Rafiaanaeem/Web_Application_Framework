@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="min-h-screen bg-slate-950 text-white">
+
+    <!-- Navigation -->
+    <nav class="border-b border-slate-800 bg-slate-900 px-6 py-5">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+
+            <a href="/" class="text-2xl font-bold text-cricket">
+                CricketHub
+            </a>
+
+            <div class="flex gap-6 text-sm text-slate-300">
+                <a href="/" class="hover:text-cricket">Home</a>
+                <a href="/matches" class="hover:text-cricket">Matches</a>
+                <a href="/series" class="text-cricket">Series</a>
+                <a href="/teams" class="hover:text-cricket">Teams</a>
+                <a href="/players" class="hover:text-cricket">Players</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="mx-auto max-w-7xl px-6 py-12">
+
+        <!-- Page Heading -->
+        <div class="mb-10">
+
+            <p class="text-sm font-semibold uppercase tracking-widest text-cricket">
+                CricketHub Tournament Center
+            </p>
+
+            <h1 class="mt-2 text-4xl font-extrabold">
+                Cricket Series
+            </h1>
+
+            <p class="mt-3 text-slate-400">
+                Explore international cricket tournaments and series.
+            </p>
+
+        </div>
+
+        <!-- Status Filter -->
+        <form action="/series" method="GET"
+              class="mb-8 flex flex-col gap-4 rounded-2xl border
+                     border-slate-800 bg-slate-900 p-5 sm:flex-row">
+
+            <select
+                name="status"
+                class="flex-1 rounded-lg border border-slate-700
+                       bg-slate-800 px-4 py-3 text-white outline-none
+                       focus:border-cricket">
+
+                <option value="">All Series</option>
+
+                <option value="Upcoming"
+                    <%= status === 'Upcoming' ? 'selected' : '' %>>
+                    Upcoming
+                </option>
+
+                <option value="Ongoing"
+                    <%= status === 'Ongoing' ? 'selected' : '' %>>
+                    Ongoing
+                </option>
+
+                <option value="Completed"
+                    <%= status === 'Completed' ? 'selected' : '' %>>
+                    Completed
+                </option>
+
+            </select>
+
+            <button type="submit"
+                    class="rounded-lg bg-cricket px-8 py-3
+                           font-semibold text-white hover:bg-cricket-dark">
+                Filter Series
+            </button>
+
+        </form>
+
+        <!-- Series Count -->
+        <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-xl font-bold">Available Series</h2>
+
+            <p class="text-sm text-slate-400">
+                <%= seriesList.length %> series found
+            </p>
+        </div>
+
+        <!-- Series Cards -->
+        <% if (seriesList.length === 0) { %>
+
+            <div class="rounded-2xl border border-slate-800
+                        bg-slate-900 p-12 text-center">
+
+                <h3 class="text-xl font-bold">No Series Found</h3>
+
+                <p class="mt-3 text-slate-400">
+                    No cricket series match your selected filter.
+                </p>
+
+                <a href="/series"
+                   class="mt-5 inline-block text-cricket hover:underline">
+                    View All Series
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                <% seriesList.forEach(series => { %>
+
+                    <div class="rounded-2xl border border-slate-800
+                                bg-slate-900 p-6 transition
+                                hover:border-cricket">
+
+                        <div class="flex items-start justify-between gap-3">
+
+                            <span class="rounded-full bg-emerald-950
+                                         px-3 py-1 text-xs font-semibold
+                                         text-emerald-400">
+                                <%= series.format %>
+                            </span>
+
+                            <% if (series.status === 'Ongoing') { %>
+
+                                <span class="rounded-full bg-red-950 px-3 py-1
+                                             text-xs font-semibold text-red-400">
+                                    ● LIVE
+                                </span>
+
+                            <% } else if (series.status === 'Upcoming') { %>
+
+                                <span class="rounded-full bg-blue-950 px-3 py-1
+                                             text-xs font-semibold text-blue-400">
+                                    UPCOMING
+                                </span>
+
+                            <% } else { %>
+
+                                <span class="rounded-full bg-slate-800 px-3 py-1
+                                             text-xs font-semibold text-slate-400">
+                                    COMPLETED
+                                </span>
+
+                            <% } %>
+
+                        </div>
+
+                        <h3 class="mt-5 text-xl font-bold">
+                            <%= series.name %>
+                        </h3>
+
+                        <div class="mt-5 space-y-3 text-sm">
+
+                            <div class="flex justify-between gap-3">
+                                <span class="text-slate-400">Host Country</span>
+                                <span class="font-medium text-right">
+                                    <%= series.hostCountry || 'Not available' %>
+                                </span>
+                            </div>
+
+                            <div class="flex justify-between gap-3">
+                                <span class="text-slate-400">Start Date</span>
+                                <span class="font-medium">
+                                    <%= series.startDate
+                                        ? new Date(series.startDate).toLocaleDateString('en-GB')
+                                        : 'Not available' %>
+                                </span>
+                            </div>
+
+                            <div class="flex justify-between gap-3">
+                                <span class="text-slate-400">End Date</span>
+                                <span class="font-medium">
+                                    <%= series.endDate
+                                        ? new Date(series.endDate).toLocaleDateString('en-GB')
+                                        : 'Not available' %>
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="mt-6 border-t border-slate-800 pt-5">
+
+                            <h4 class="mb-3 text-sm font-semibold text-slate-300">
+                                Participating Teams
+                            </h4>
+
+                            <% if (series.participatingTeams &&
+                                   series.participatingTeams.length > 0) { %>
+
+                                <div class="flex flex-wrap gap-2">
+
+                                    <% series.participatingTeams.forEach(team => { %>
+
+                                        <% if (team) { %>
+                                            <span class="rounded-lg bg-slate-800
+                                                         px-3 py-2 text-xs text-slate-300">
+                                                <%= team.shortName %>
+                                            </span>
+                                        <% } %>
+
+                                    <% }) %>
+
+                                </div>
+
+                            <% } else { %>
+
+                                <p class="text-sm text-slate-500">
+                                    Team information unavailable.
+                                </p>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </main>
+
+    <footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+        © <%= new Date().getFullYear() %> CricketHub. All rights reserved.
+    </footer>
+
+</body>
+</html>

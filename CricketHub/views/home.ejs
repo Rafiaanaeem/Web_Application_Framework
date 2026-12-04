@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %></title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body class="min-h-screen bg-slate-950 text-white">
+
+    <!-- Navigation Bar -->
+    <nav class="border-b border-slate-800 bg-slate-900/80">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+
+            <!-- Logo -->
+            <a href="/" class="text-2xl font-extrabold tracking-tight text-cricket">
+                CricketHub
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
+                <a href="/" class="transition hover:text-emerald-400">Home</a>
+                <a href="/matches" class="transition hover:text-emerald-400">Matches</a>
+                <a href="/series" class="transition hover:text-emerald-400">Series</a>
+                <a href="/teams" class="transition hover:text-emerald-400">Teams</a>
+                <a href="/players" class="transition hover:text-emerald-400">Players</a>
+            </div>
+
+            <!-- Authentication Links -->
+            <div class="flex items-center gap-3">
+
+                <% if (currentUser) { %>
+
+                    <span class="hidden text-sm text-slate-300 sm:inline">
+                        Welcome, <strong class="text-emerald-400"><%= currentUser.name %></strong>
+                    </span>
+
+                    <form action="/auth/logout" method="POST">
+                        <button
+                            type="submit"
+                            class="rounded-lg border border-red-500/40 px-4 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-500/10">
+                            Logout
+                        </button>
+                    </form>
+
+                <% } else { %>
+
+                    <a href="/auth/login"
+                       class="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold transition hover:bg-slate-800">
+                        Login
+                    </a>
+
+                    <a href="/auth/register"
+                       class="rounded-lg bg-cricket px-4 py-2 text-sm font-semibold text-white transition hover:bg-cricket-dark">
+                        Register
+                    </a>
+
+                <% } %>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="relative flex min-h-[75vh] items-center justify-center overflow-hidden px-6 py-20">
+
+            <!-- Background Decoration -->
+            <div class="absolute left-1/2 top-1/2 -z-0 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+            <div class="relative z-10 mx-auto max-w-4xl text-center">
+
+                <div class="mb-8 inline-block rounded-full border border-emerald-500/20 bg-emerald-500/10 px-5 py-2 text-sm font-semibold tracking-wider text-emerald-400">
+                    YOUR CRICKET WORLD
+                </div>
+
+                <h1 class="mb-6 text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl md:text-7xl">
+                    Welcome to
+                    <span class="text-cricket">CricketHub</span>
+                </h1>
+
+                <p class="mx-auto mb-10 max-w-2xl text-lg leading-8 text-slate-400">
+                    Your ultimate cricket dashboard. Explore match
+                    scoreboards, upcoming series, international teams,
+                    player profiles and cricket statistics — all in one place.
+                </p>
+
+                <!-- Main Buttons -->
+                <div class="flex flex-wrap justify-center gap-4">
+
+                    <a href="/matches"
+                       class="rounded-lg bg-cricket px-8 py-3.5 font-semibold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-cricket-dark">
+                        Explore Matches
+                    </a>
+
+                    <a href="/players"
+                       class="rounded-lg border border-slate-700 px-8 py-3.5 font-semibold text-white transition hover:border-emerald-500 hover:bg-slate-900">
+                        View Players
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <!-- Player search -->
+        <section class="mx-auto max-w-5xl px-6 pb-14">
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-7">
+                <h2 class="text-2xl font-bold">Find a Player</h2>
+                <p class="mt-2 text-slate-400">Search the CricketHub player directory by name or country.</p>
+                <form action="/players/search" method="GET" class="mt-5 flex flex-col gap-3 sm:flex-row">
+                    <input type="search" name="search" required maxlength="60"
+                        pattern="[A-Za-z0-9 .'-]{1,60}"
+                        title="Use letters, numbers, spaces, apostrophes, dots or hyphens (max 60 characters)."
+                        placeholder="e.g. Jasprit Bumrah"
+                        class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-white">
+                    <button class="rounded-lg bg-emerald-600 px-6 py-3 font-semibold hover:bg-emerald-500" type="submit">Search Player</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Recent database events -->
+        <section class="mx-auto max-w-7xl px-6 pb-14">
+            <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-widest text-emerald-400">Latest from the database</p>
+                    <h2 class="mt-2 text-3xl font-bold">Recent Match Events</h2>
+                </div>
+                <a href="/matches" class="text-sm font-semibold text-emerald-400 hover:underline">All scoreboards →</a>
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+                <% if (recentMatches && recentMatches.length) { %>
+                    <% recentMatches.forEach(match => { %>
+                        <a href="/matches/<%= match._id %>" class="rounded-xl border border-slate-800 bg-slate-900 p-5 hover:border-emerald-500">
+                            <div class="flex items-center justify-between gap-3 text-xs text-slate-400">
+                                <span><%= match.format %> · <%= new Date(match.matchDate).toLocaleDateString() %></span>
+                                <span class="rounded-full bg-slate-800 px-3 py-1"><%= match.status %></span>
+                            </div>
+                            <div class="mt-4 flex items-center justify-between gap-3 text-lg font-bold">
+                                <span><%= match.team1?.name || 'Team 1' %></span><span class="text-emerald-400">VS</span><span><%= match.team2?.name || 'Team 2' %></span>
+                            </div>
+                            <p class="mt-3 text-sm text-slate-400"><%= match.result || match.venue %></p>
+                        </a>
+                    <% }) %>
+                <% } else { %>
+                    <div class="rounded-xl border border-slate-800 bg-slate-900 p-6 text-slate-400">No match records found yet. Run the seed script to load sample data.</div>
+                <% } %>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-6 pb-14">
+            <div class="mb-5 flex items-end justify-between">
+                <div><p class="text-sm font-semibold uppercase tracking-widest text-emerald-400">Database overview</p><h2 class="mt-2 text-2xl font-bold">CricketHub Statistics</h2></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+                <% [['Matches', totals.matches], ['Teams', totals.teams], ['Players', totals.players], ['Series', totals.series]].forEach(item => { %>
+                    <div class="rounded-xl border border-slate-800 bg-slate-900 p-5"><p class="text-sm text-slate-400"><%= item[0] %></p><p class="mt-2 text-3xl font-bold text-emerald-400"><%= item[1] %></p></div>
+                <% }) %>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-6 pb-14">
+            <div class="mb-5"><p class="text-sm font-semibold uppercase tracking-widest text-emerald-400">Player analytics</p><h2 class="mt-2 text-2xl font-bold">Top Run Scorers</h2></div>
+            <div class="grid gap-4 sm:grid-cols-3">
+                <% if (topScorers && topScorers.length) { %>
+                    <% topScorers.forEach(player => { %>
+                        <div class="rounded-xl border border-slate-800 bg-slate-900 p-5"><p class="font-bold"><%= player.name %></p><p class="mt-1 text-sm text-slate-400"><%= player.country %></p><p class="mt-3 text-2xl font-bold text-emerald-400"><%= player.runs %> <span class="text-sm font-normal text-slate-400">runs</span></p></div>
+                    <% }) %>
+                <% } else { %><p class="text-slate-400">Player statistics will appear after data is added.</p><% } %>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="mx-auto max-w-7xl px-6 pb-24">
+
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold sm:text-4xl">
+                    Explore CricketHub
+                </h2>
+
+                <p class="mt-3 text-slate-400">
+                    Everything you need to follow the game.
+                </p>
+            </div>
+
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+                <!-- Matches -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-emerald-500/50">
+                    <div class="mb-5 text-3xl">🏏</div>
+
+                    <h3 class="mb-3 text-xl font-bold">Match Scoreboards</h3>
+
+                    <p class="text-sm leading-6 text-slate-400">
+                        Follow match scores, innings, wickets, overs and results.
+                    </p>
+
+                    <a href="/matches" class="mt-5 inline-block text-sm font-semibold text-emerald-400 hover:underline">
+                        Explore Matches →
+                    </a>
+                </div>
+
+                <!-- Series -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-emerald-500/50">
+                    <div class="mb-5 text-3xl">🏆</div>
+
+                    <h3 class="mb-3 text-xl font-bold">Cricket Series</h3>
+
+                    <p class="text-sm leading-6 text-slate-400">
+                        Discover upcoming and completed cricket tournaments.
+                    </p>
+
+                    <a href="/series" class="mt-5 inline-block text-sm font-semibold text-emerald-400 hover:underline">
+                        Explore Series →
+                    </a>
+                </div>
+
+                <!-- Teams -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-emerald-500/50">
+                    <div class="mb-5 text-3xl">🌍</div>
+
+                    <h3 class="mb-3 text-xl font-bold">International Teams</h3>
+
+                    <p class="text-sm leading-6 text-slate-400">
+                        Explore cricket teams, captains and team statistics.
+                    </p>
+
+                    <a href="/teams" class="mt-5 inline-block text-sm font-semibold text-emerald-400 hover:underline">
+                        View Teams →
+                    </a>
+                </div>
+
+                <!-- Players -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900 p-6 transition hover:-translate-y-1 hover:border-emerald-500/50">
+                    <div class="mb-5 text-3xl">👤</div>
+
+                    <h3 class="mb-3 text-xl font-bold">Player Profiles</h3>
+
+                    <p class="text-sm leading-6 text-slate-400">
+                        Discover player profiles, batting and bowling statistics.
+                    </p>
+
+                    <a href="/players" class="mt-5 inline-block text-sm font-semibold text-emerald-400 hover:underline">
+                        Explore Players →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-900 px-6 py-8">
+
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
+
+            <a href="/" class="text-xl font-extrabold text-cricket">
+                CricketHub
+            </a>
+
+            <p class="text-center text-sm text-slate-500">
+                Your Cricket World, One Dashboard.
+            </p>
+
+            <p class="text-sm text-slate-500">
+                &copy; 2026 CricketHub. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
